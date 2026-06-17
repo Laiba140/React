@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Farine – Artisan Bakery</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🥐</span>
+      <span class="logo-text">La Farine</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-order-btn" onclick="scrollToSection('contact')">Order Now</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="flour-particles" id="flourParticles"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Handcrafted with love since 1998</p>
+      <h1 class="hero-title">Where Every Bite<br/><em>Tells a Story</em></h1>
+      <p class="hero-sub">Fresh from our oven to your heart — artisan breads, pastries & cakes baked daily with the finest ingredients.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollToSection('menu')">Explore Menu</button>
+        <button class="btn-ghost" onclick="scrollToSection('about')">Our Story</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-plate">
+        <div class="plate-ring"></div>
+        <div class="bread-illustration">🍞</div>
+      </div>
+      <div class="floating-badge badge-1"><span>🌾</span> 100% Natural</div>
+      <div class="floating-badge badge-2"><span>🔥</span> Baked Fresh Daily</div>
+      <div class="floating-badge badge-3"><span>⭐</span> Award Winning</div>
+    </div>
+    <div class="hero-scroll-hint" onclick="scrollToSection('menu')">
+      <span>Scroll to explore</span>
+      <i class="fas fa-chevron-down bounce"></i>
+    </div>
+  </section>
+
+  <!-- ===== TICKER ===== -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🥐 Fresh Croissants</span>
+      <span>🍰 Custom Cakes</span>
+      <span>🍞 Sourdough Bread</span>
+      <span>🧁 Gourmet Muffins</span>
+      <span>🥖 Baguettes</span>
+      <span>🍮 Crème Brûlée</span>
+      <span>🥐 Fresh Croissants</span>
+      <span>🍰 Custom Cakes</span>
+      <span>🍞 Sourdough Bread</span>
+      <span>🧁 Gourmet Muffins</span>
+      <span>🥖 Baguettes</span>
+      <span>🍮 Crème Brûlée</span>
+    </div>
+  </div>
+
+  <!-- ===== MENU ===== -->
+  <section class="section menu-section" id="menu">
+    <div class="section-header">
+      <p class="section-eyebrow">What We Bake</p>
+      <h2 class="section-title">Our Signature Creations</h2>
+      <p class="section-desc">Every item is lovingly crafted in small batches — because quality matters more than quantity.</p>
+    </div>
+
+    <div class="menu-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="breads">Breads</button>
+      <button class="filter-btn" data-filter="pastries">Pastries</button>
+      <button class="filter-btn" data-filter="cakes">Cakes</button>
+      <button class="filter-btn" data-filter="drinks">Drinks</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+
+      <div class="menu-card" data-category="pastries">
+        <div class="card-img"><span class="card-emoji">🥐</span></div>
+        <div class="card-badge">Bestseller</div>
+        <div class="card-body">
+          <h3>Butter Croissant</h3>
+          <p>Perfectly laminated, 72-hour cold fermented, golden & impossibly flaky.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 180</span>
+            <button class="add-btn" onclick="addToCart(this, 'Butter Croissant', 180)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="breads">
+        <div class="card-img"><span class="card-emoji">🍞</span></div>
+        <div class="card-badge new">New</div>
+        <div class="card-body">
+          <h3>Classic Sourdough</h3>
+          <p>Tangy, open-crumb loaf with a crackling crust — fermented for 24 hours.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 450</span>
+            <button class="add-btn" onclick="addToCart(this, 'Classic Sourdough', 450)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="cakes">
+        <div class="card-img"><span class="card-emoji">🍰</span></div>
+        <div class="card-badge">Popular</div>
+        <div class="card-body">
+          <h3>Strawberry Dream Cake</h3>
+          <p>Three layers of vanilla sponge, fresh strawberries, and whipped cream.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 1,200</span>
+            <button class="add-btn" onclick="addToCart(this, 'Strawberry Dream Cake', 1200)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="pastries">
+        <div class="card-img"><span class="card-emoji">🧁</span></div>
+        <div class="card-body">
+          <h3>Salted Caramel Muffin</h3>
+          <p>Moist, rich caramel muffin topped with a sprinkle of fleur de sel.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 220</span>
+            <button class="add-btn" onclick="addToCart(this, 'Salted Caramel Muffin', 220)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="breads">
+        <div class="card-img"><span class="card-emoji">🥖</span></div>
+        <div class="card-body">
+          <h3>French Baguette</h3>
+          <p>Traditional French-style, crispy crust, soft airy interior. Baked twice daily.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 280</span>
+            <button class="add-btn" onclick="addToCart(this, 'French Baguette', 280)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="cakes">
+        <div class="card-img"><span class="card-emoji">🎂</span></div>
+        <div class="card-badge">Seasonal</div>
+        <div class="card-body">
+          <h3>Dark Chocolate Ganache</h3>
+          <p>Indulgent Belgian chocolate cake with silky ganache and gold leaf finish.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 1,600</span>
+            <button class="add-btn" onclick="addToCart(this, 'Dark Chocolate Ganache', 1600)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="drinks">
+        <div class="card-img"><span class="card-emoji">☕</span></div>
+        <div class="card-body">
+          <h3>Artisan Espresso</h3>
+          <p>Single-origin, hand-pulled espresso with velvety microfoam. The perfect companion.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 320</span>
+            <button class="add-btn" onclick="addToCart(this, 'Artisan Espresso', 320)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card" data-category="pastries">
+        <div class="card-img"><span class="card-emoji">🍮</span></div>
+        <div class="card-badge new">New</div>
+        <div class="card-body">
+          <h3>Crème Brûlée Tart</h3>
+          <p>Buttery shell, creamy custard, torched sugar — a masterpiece in every bite.</p>
+          <div class="card-footer">
+            <span class="price">Rs. 380</span>
+            <button class="add-btn" onclick="addToCart(this, 'Crème Brûlée Tart', 380)"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty</p></div>
+    </div>
+    <div class="cart-total" id="cartTotal" style="display:none;">
+      <div class="total-row"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
+      <div class="total-row"><span>Delivery</span><span>Rs. 150</span></div>
+      <div class="total-row total-final"><span>Total</span><span id="grandTotal">Rs. 0</span></div>
+      <button class="btn-primary full-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Cart floating button -->
+  <button class="cart-float" id="cartFloat" onclick="toggleCart()" style="display:none;">
+    <i class="fas fa-shopping-bag"></i>
+    <span class="cart-count" id="cartCount">0</span>
+  </button>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about-section" id="about">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-img-box">
+          <div class="about-main-img"><span>👨‍🍳</span></div>
+          <div class="about-stat stat-1"><strong>26</strong><span>Years of Baking</span></div>
+          <div class="about-stat stat-2"><strong>50+</strong><span>Recipes</span></div>
+          <div class="about-stat stat-3"><strong>4.9★</strong><span>Customer Rating</span></div>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">Baked from the Heart,<br/>Served with Soul</h2>
+        <p>La Farine was born in 1998 from a small family kitchen in Lahore. Our founder, Chef Amara, dreamed of bringing the warmth of French artisan baking to Pakistan — without compromising on tradition or quality.</p>
+        <p>Every morning at 4 AM, our bakers arrive to begin the day's work. No shortcuts, no preservatives, no compromises. Just flour, water, salt, time, and a lifetime of passion.</p>
+        <div class="about-values">
+          <div class="value-item"><i class="fas fa-leaf"></i><span>100% Natural Ingredients</span></div>
+          <div class="value-item"><i class="fas fa-clock"></i><span>Slow Fermentation Process</span></div>
+          <div class="value-item"><i class="fas fa-heart"></i><span>Made with Intention</span></div>
+        </div>
+        <button class="btn-primary" onclick="scrollToSection('contact')">Visit Our Bakery</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section testimonials-section">
+    <div class="section-header">
+      <p class="section-eyebrow">What Our Guests Say</p>
+      <h2 class="section-title">Words from the Table</h2>
+    </div>
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial-card">
+        <p class="t-quote">"The sourdough changed my life. I drive 45 minutes every Sunday just for it."</p>
+        <div class="t-author"><span class="t-avatar">👩</span><div><strong>Sana R.</strong><small>Lahore</small></div></div>
+        <div class="t-stars">★★★★★</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="t-quote">"The wedding cake was beyond our expectations. Absolutely stunning and divine."</p>
+        <div class="t-author"><span class="t-avatar">👨</span><div><strong>Imran & Zara</strong><small>Islamabad</small></div></div>
+        <div class="t-stars">★★★★★</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="t-quote">"Croissants that rival Paris. I'm not exaggerating — these are genuinely world-class."</p>
+        <div class="t-author"><span class="t-avatar">👩</span><div><strong>Nadia K.</strong><small>Karachi</small></div></div>
+        <div class="t-stars">★★★★★</div>
+      </div>
+      <div class="testimonial-card">
+        <p class="t-quote">"My kids refuse to eat bread from anywhere else. La Farine is family now."</p>
+        <div class="t-author"><span class="t-avatar">👨</span><div><strong>Tariq M.</strong><small>Rawalpindi</small></div></div>
+        <div class="t-stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="testimonial-dots" id="testimonialDots"></div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="section gallery-section" id="gallery">
+    <div class="section-header">
+      <p class="section-eyebrow">Behind the Glass</p>
+      <h2 class="section-title">The Bakery in Pictures</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g-large"><span class="g-emoji">🥐</span><div class="g-overlay"><p>Morning Croissants</p></div></div>
+      <div class="gallery-item"><span class="g-emoji">🍰</span><div class="g-overlay"><p>Celebration Cakes</p></div></div>
+      <div class="gallery-item"><span class="g-emoji">☕</span><div class="g-overlay"><p>Coffee Corner</p></div></div>
+      <div class="gallery-item g-wide"><span class="g-emoji">🍞</span><div class="g-overlay"><p>The Bread Wall</p></div></div>
+      <div class="gallery-item"><span class="g-emoji">🧁</span><div class="g-overlay"><p>Cupcake Bar</p></div></div>
+      <div class="gallery-item"><span class="g-emoji">👨‍🍳</span><div class="g-overlay"><p>Our Bakers</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-eyebrow">Find Us</p>
+        <h2 class="section-title">Come Say Hello</h2>
+        <p>We'd love to meet you in person. Drop by for a fresh croissant and a warm cup of coffee.</p>
+        <div class="info-items">
+          <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><strong>Address</strong><span>12 Gulberg III, Main Boulevard, Lahore, Punjab</span></div></div>
+          <div class="info-item"><i class="fas fa-clock"></i><div><strong>Hours</strong><span>Mon–Sat: 7:00 AM – 9:00 PM<br/>Sunday: 8:00 AM – 6:00 PM</span></div></div>
+          <div class="info-item"><i class="fas fa-phone"></i><div><strong>Phone</strong><span>+92 42 3571 8800</span></div></div>
+          <div class="info-item"><i class="fas fa-envelope"></i><div><strong>Email</strong><span>hello@lafarine.pk</span></div></div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="contact-form-box">
+        <h3>Send Us a Message</h3>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="Ali Raza" id="formName"/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+92 300 0000000" id="formPhone"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" id="formEmail"/>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="formSubject">
+              <option>Custom Cake Order</option>
+              <option>Bulk Order / Catering</option>
+              <option>General Inquiry</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your order or question..." rows="4" id="formMessage"></textarea>
+          </div>
+          <button type="button" class="btn-primary full-btn" onclick="submitForm()">Send Message <i class="fas fa-paper-plane"></i></button>
+          <div class="form-success" id="formSuccess" style="display:none;">
+            <i class="fas fa-check-circle"></i> Message sent! We'll reply within 24 hours.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-icon">🥐</span><span class="logo-text">La Farine</span></div>
+        <p>Handcrafted with love since 1998. Where every bite tells a story.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Our Specials</h4>
+        <ul>
+          <li><a href="#">Sourdough Bread</a></li>
+          <li><a href="#">Butter Croissants</a></li>
+          <li><a href="#">Custom Cakes</a></li>
+          <li><a href="#">Wedding Cakes</a></li>
+          <li><a href="#">Corporate Orders</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Stay in Touch</h4>
+        <p>Get weekly specials & baking tips straight to your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com" id="newsEmail"/>
+          <button onclick="subscribeNewsletter()"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div id="newsSuccess" style="display:none; color: #7A9E7E; margin-top:8px; font-size:0.85rem;">✓ Subscribed!</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 La Farine Artisan Bakery. All rights reserved. Made with 🍞 in Lahore, Pakistan.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===== MOBILE MENU =====
+function toggleMenu() {
+  const links = document.getElementById('navLinks');
+  const hamburger = document.getElementById('hamburger');
+  links.classList.toggle('open');
+  hamburger.classList.toggle('open');
+}
+// Close nav links when a link is clicked
+document.getElementById('navLinks').querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  });
+});
+
+// ===== SMOOTH SCROLL =====
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===== FLOUR PARTICLES =====
+function createParticles() {
+  const container = document.getElementById('flourParticles');
+  if (!container) return;
+  const count = 18;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    const size = Math.random() * 14 + 4;
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      bottom: -20px;
+      animation-duration: ${Math.random() * 10 + 8}s;
+      animation-delay: ${Math.random() * 8}s;
+      opacity: ${Math.random() * 0.4 + 0.1};
+    `;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ===== MENU FILTER =====
+const filterBtns = document.querySelectorAll('.filter-btn');
+const menuCards = document.querySelectorAll('.menu-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    menuCards.forEach((card, i) => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        card.style.animationDelay = `${i * 0.06}s`;
+        card.style.animation = 'none';
+        requestAnimationFrame(() => {
+          card.style.animation = 'slideInCard 0.4s ease forwards';
+        });
+      }
+    });
+  });
+});
+
+// ===== CART SYSTEM =====
+let cart = [];
+
+function addToCart(btn, name, price) {
+  btn.classList.add('added');
+  btn.innerHTML = '<i class="fas fa-check"></i>';
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-plus"></i>';
+    btn.classList.remove('added');
+  }, 1000);
+
+  const existing = cart.find(item => item.name === name);
+  if (existing) {
+    existing.qty++;
+  } else {
+    const emojis = {
+      'Butter Croissant': '🥐', 'Classic Sourdough': '🍞',
+      'Strawberry Dream Cake': '🍰', 'Salted Caramel Muffin': '🧁',
+      'French Baguette': '🥖', 'Dark Chocolate Ganache': '🎂',
+      'Artisan Espresso': '☕', 'Crème Brûlée Tart': '🍮'
+    };
+    cart.push({ name, price, qty: 1, emoji: emojis[name] || '🍞' });
+  }
+  updateCart();
+  showCartFloat();
+}
+
+function updateCart() {
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  const cartCount = document.getElementById('cartCount');
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty</p></div>';
+    cartTotal.style.display = 'none';
+    cartCount.textContent = '0';
+    return;
+  }
+
+  let total = 0;
+  let totalQty = 0;
+  cartItems.innerHTML = '';
+
+  cart.forEach((item, idx) => {
+    total += item.price * item.qty;
+    totalQty += item.qty;
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <strong>${item.name}</strong>
+        <span>Rs. ${item.price.toLocaleString()} each</span>
+      </div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="changeQty(${idx}, -1)"><i class="fas fa-minus"></i></button>
+        <span>${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${idx}, 1)"><i class="fas fa-plus"></i></button>
+      </div>
+    `;
+    cartItems.appendChild(div);
+  });
+
+  const grandTotal = total + 150;
+  document.getElementById('subtotal').textContent = `Rs. ${total.toLocaleString()}`;
+  document.getElementById('grandTotal').textContent = `Rs. ${grandTotal.toLocaleString()}`;
+  cartTotal.style.display = 'block';
+  cartCount.textContent = totalQty;
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCart();
+  if (cart.length === 0) document.getElementById('cartFloat').style.display = 'none';
+}
+
+function showCartFloat() {
+  document.getElementById('cartFloat').style.display = 'flex';
+}
+
+function toggleCart() {
+  const sidebar = document.getElementById('cartSidebar');
+  const overlay = document.getElementById('cartOverlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('open');
+  document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+}
+
+// ===== TESTIMONIALS SLIDER =====
+const track = document.getElementById('testimonialsTrack');
+const dotsContainer = document.getElementById('testimonialDots');
+let currentSlide = 0;
+const totalCards = document.querySelectorAll('.testimonial-card').length;
+let autoPlay;
+
+function getVisibleCount() {
+  if (window.innerWidth < 768) return 1;
+  if (window.innerWidth < 1024) return 2;
+  return 4;
+}
+
+function initDots() {
+  dotsContainer.innerHTML = '';
+  const pages = Math.ceil(totalCards / getVisibleCount());
+  for (let i = 0; i < pages; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function goToSlide(idx) {
+  currentSlide = idx;
+  const cardWidth = track.querySelector('.testimonial-card').offsetWidth + 24;
+  const perPage = getVisibleCount();
+  track.style.transform = `translateX(-${idx * perPage * cardWidth}px)`;
+  track.style.transition = 'transform 0.5s cubic-bezier(.4,0,.2,1)';
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+function nextSlide() {
+  const pages = Math.ceil(totalCards / getVisibleCount());
+  currentSlide = (currentSlide + 1) % pages;
+  goToSlide(currentSlide);
+}
+
+function startAutoPlay() {
+  autoPlay = setInterval(nextSlide, 4000);
+}
+function stopAutoPlay() { clearInterval(autoPlay); }
+
+initDots();
+startAutoPlay();
+track.addEventListener('mouseenter', stopAutoPlay);
+track.addEventListener('mouseleave', startAutoPlay);
+window.addEventListener('resize', () => { initDots(); goToSlide(0); });
+
+// ===== SCROLL REVEAL =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.menu-card, .gallery-item, .testimonial-card, .about-stat, .value-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  revealObserver.observe(el);
+});
+
+// ===== CONTACT FORM =====
+function submitForm() {
+  const name = document.getElementById('formName').value.trim();
+  const email = document.getElementById('formEmail').value.trim();
+  const message = document.getElementById('formMessage').value.trim();
+
+  if (!name || !email || !message) {
+    alert('Please fill in all required fields (Name, Email, Message).');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  const btn = document.querySelector('.contact-form .btn-primary');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
+    btn.disabled = false;
+    document.getElementById('formSuccess').style.display = 'flex';
+    document.getElementById('formName').value = '';
+    document.getElementById('formEmail').value = '';
+    document.getElementById('formPhone').value = '';
+    document.getElementById('formMessage').value = '';
+    setTimeout(() => { document.getElementById('formSuccess').style.display = 'none'; }, 5000);
+  }, 1500);
+}
+
+// ===== NEWSLETTER =====
+function subscribeNewsletter() {
+  const email = document.getElementById('newsEmail').value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    document.getElementById('newsEmail').focus();
+    return;
+  }
+  document.getElementById('newsEmail').value = '';
+  document.getElementById('newsSuccess').style.display = 'block';
+  setTimeout(() => { document.getElementById('newsSuccess').style.display = 'none'; }, 4000);
+}
+
+// ===== GALLERY HOVER GLOW =====
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', () => {
+    item.style.transform = 'scale(1.05)';
+    item.style.boxShadow = '0 20px 60px rgba(59,31,14,0.2)';
+    setTimeout(() => {
+      item.style.transform = '';
+      item.style.boxShadow = '';
+    }, 600);
+  });
+});
+
+// ===== ACTIVE NAV LINK ON SCROLL =====
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + entry.target.id) {
+          link.style.color = 'var(--rose)';
+        }
+      });
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => navObserver.observe(s));
+
+// ===== HERO TEXT TYPING EFFECT (subtle) =====
+window.addEventListener('load', () => {
+  document.querySelector('.hero-title').style.animation = 'fadeUp 0.8s ease both';
+});
+  </script>
+</body>
+</html>
